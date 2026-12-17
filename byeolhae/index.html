@@ -222,13 +222,44 @@
     margin-right: 2px;
   }
 
+  /* Owner & Store Photo Strip (intro) */
+  .store-strip-wrap {
+    margin: 0 0 16px;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+  .store-track {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+    animation: reviewMarquee 80s linear infinite;
+  }
+  .store-track:hover, .store-track:active, .store-track.is-paused {
+    animation-play-state: paused;
+  }
+  .store-slide {
+    flex: 0 0 auto;
+    height: 118px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gold-border);
+    background: var(--surface);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .store-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .store-slide.slide-avatar { width: 108px; }
+  .store-slide.slide-avatar img { object-position: center top; }
+  .store-slide.slide-store { width: 150px; }
+
   /* Live Ticker */
   .feed-wrap {
     background: var(--surface-soft);
     border: 1px solid var(--gold-border);
     border-radius: 20px;
-    padding: 18px 18px;
-    margin: 0 0 22px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
     text-align: left;
   }
   .feed-label {
@@ -240,7 +271,7 @@
     justify-content: space-between;
   }
   .feed-window {
-    height: 260px;
+    height: 196px;
     overflow: hidden;
     mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
@@ -385,7 +416,7 @@
   }
   .review-track {
     display: flex; gap: 10px; width: max-content;
-    animation: reviewMarquee 220s linear infinite;
+    animation: reviewMarquee 150s linear infinite;
   }
   .review-track:hover, .review-track:active {
     animation-play-state: paused;
@@ -399,9 +430,6 @@
   .review-slide img {
     width: 100%; height: 100%; object-fit: cover; display: block;
   }
-  .review-slide.slide-avatar { width: 132px; }
-  .review-slide.slide-avatar img { object-position: center top; }
-  .review-slide.slide-store { width: 168px; }
   @keyframes reviewMarquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -646,6 +674,53 @@
       <span>현재 사이트 접속 고객님은 <strong id="live-visitor-count">56명</strong>입니다!</span>
     </div>
 
+    <div class="store-strip-wrap" aria-label="별해모바일 사장님과 매장 사진">
+      <div class="store-track" id="store-track">
+        <div class="store-slide slide-avatar"><img src="./avatar.jpg?v=4" alt="별해모바일 사장님"></div>
+        <div class="store-slide slide-store"><img src="./store_1.jpg?v=4" alt="별해모바일 매장 사진 1"></div>
+        <div class="store-slide slide-store"><img src="./store_2.jpg?v=4" alt="별해모바일 매장 사진 2"></div>
+        <div class="store-slide slide-store"><img src="./store_3.jpg?v=4" alt="별해모바일 매장 사진 3"></div>
+        <div class="store-slide slide-store"><img src="./store_4.jpg?v=4" alt="별해모바일 매장 사진 4"></div>
+        <div class="store-slide slide-store"><img src="./store_5.jpg?v=4" alt="별해모바일 매장 사진 5"></div>
+        <div class="store-slide slide-store"><img src="./store_6.jpg?v=4" alt="별해모바일 매장 사진 6"></div>
+        <div class="store-slide slide-store"><img src="./store_7.jpg?v=4" alt="별해모바일 매장 사진 7"></div>
+        <div class="store-slide slide-store"><img src="./store_8.jpg?v=4" alt="별해모바일 매장 사진 8"></div>
+        <div class="store-slide slide-store"><img src="./store_9.jpg?v=4" alt="별해모바일 매장 사진 9"></div>
+        <div class="store-slide slide-store"><img src="./store_10.jpg?v=4" alt="별해모바일 매장 사진 10"></div>
+        <div class="store-slide slide-store"><img src="./store_11.jpg?v=4" alt="별해모바일 매장 사진 11"></div>
+        <div class="store-slide slide-store"><img src="./store_12.jpg?v=4" alt="별해모바일 매장 사진 12"></div>
+        <div class="store-slide slide-store"><img src="./store_13.jpg?v=4" alt="별해모바일 매장 사진 13"></div>
+        <div class="store-slide slide-store"><img src="./store_14.jpg?v=4" alt="별해모바일 매장 사진 14"></div>
+        <div class="store-slide slide-store"><img src="./store_15.jpg?v=4" alt="별해모바일 매장 사진 15"></div>
+        <div class="store-slide slide-store"><img src="./store_16.jpg?v=4" alt="별해모바일 매장 사진 16"></div>
+        <div class="store-slide slide-store"><img src="./store_17.jpg?v=4" alt="별해모바일 매장 사진 17"></div>
+        <div class="store-slide slide-store"><img src="./store_18.jpg?v=4" alt="별해모바일 매장 사진 18"></div>
+        <div class="store-slide slide-store"><img src="./store_19.jpg?v=4" alt="별해모바일 매장 사진 19"></div>
+        <div class="store-slide slide-store"><img src="./store_20.jpg?v=4" alt="별해모바일 매장 사진 20"></div>
+        <div class="store-slide slide-avatar" aria-hidden="true"><img src="./avatar.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_1.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_2.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_3.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_4.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_5.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_6.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_7.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_8.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_9.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_10.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_11.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_12.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_13.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_14.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_15.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_16.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_17.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_18.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_19.jpg?v=4" alt=""></div>
+        <div class="store-slide slide-store" aria-hidden="true"><img src="./store_20.jpg?v=4" alt=""></div>
+      </div>
+    </div>
+
     <div class="feed-wrap">
       <div class="feed-label"><span>2026년 12월 개통 고객님 보여드려요!</span></div>
       <div class="feed-window"><div class="feed-list" id="ticker-list"></div></div>
@@ -709,27 +784,6 @@
         <a href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank">더보기 ↗</a>
       </div>
       <div class="review-track">
-        <div class="review-slide slide-avatar"><img src="./avatar.jpg?v=4" alt="별해모바일 사장님"></div>
-        <div class="review-slide slide-store"><img src="./store_19.jpg?v=4" alt="별해모바일 매장 사진 19"></div>
-        <div class="review-slide slide-store"><img src="./store_20.jpg?v=4" alt="별해모바일 매장 사진 20"></div>
-        <div class="review-slide slide-store"><img src="./store_1.jpg?v=4" alt="별해모바일 매장 사진 1"></div>
-        <div class="review-slide slide-store"><img src="./store_2.jpg?v=4" alt="별해모바일 매장 사진 2"></div>
-        <div class="review-slide slide-store"><img src="./store_3.jpg?v=4" alt="별해모바일 매장 사진 3"></div>
-        <div class="review-slide slide-store"><img src="./store_4.jpg?v=4" alt="별해모바일 매장 사진 4"></div>
-        <div class="review-slide slide-store"><img src="./store_5.jpg?v=4" alt="별해모바일 매장 사진 5"></div>
-        <div class="review-slide slide-store"><img src="./store_6.jpg?v=4" alt="별해모바일 매장 사진 6"></div>
-        <div class="review-slide slide-store"><img src="./store_7.jpg?v=4" alt="별해모바일 매장 사진 7"></div>
-        <div class="review-slide slide-store"><img src="./store_8.jpg?v=4" alt="별해모바일 매장 사진 8"></div>
-        <div class="review-slide slide-store"><img src="./store_9.jpg?v=4" alt="별해모바일 매장 사진 9"></div>
-        <div class="review-slide slide-store"><img src="./store_10.jpg?v=4" alt="별해모바일 매장 사진 10"></div>
-        <div class="review-slide slide-store"><img src="./store_11.jpg?v=4" alt="별해모바일 매장 사진 11"></div>
-        <div class="review-slide slide-store"><img src="./store_12.jpg?v=4" alt="별해모바일 매장 사진 12"></div>
-        <div class="review-slide slide-store"><img src="./store_13.jpg?v=4" alt="별해모바일 매장 사진 13"></div>
-        <div class="review-slide slide-store"><img src="./store_14.jpg?v=4" alt="별해모바일 매장 사진 14"></div>
-        <div class="review-slide slide-store"><img src="./store_15.jpg?v=4" alt="별해모바일 매장 사진 15"></div>
-        <div class="review-slide slide-store"><img src="./store_16.jpg?v=4" alt="별해모바일 매장 사진 16"></div>
-        <div class="review-slide slide-store"><img src="./store_17.jpg?v=4" alt="별해모바일 매장 사진 17"></div>
-        <div class="review-slide slide-store"><img src="./store_18.jpg?v=4" alt="별해모바일 매장 사진 18"></div>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_1.jpg?v=4" alt="별해모바일 고객후기 1"></a>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_2.jpg?v=4" alt="별해모바일 고객후기 2"></a>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_3.jpg?v=4" alt="별해모바일 고객후기 3"></a>
@@ -770,27 +824,6 @@
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_38.jpg?v=4" alt="별해모바일 고객후기 38"></a>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_39.jpg?v=4" alt="별해모바일 고객후기 39"></a>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank"><img src="./review_40.jpg?v=4" alt="별해모바일 고객후기 40"></a>
-        <div class="review-slide slide-avatar" aria-hidden="true"><img src="./avatar.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_19.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_20.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_1.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_2.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_3.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_4.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_5.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_6.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_7.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_8.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_9.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_10.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_11.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_12.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_13.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_14.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_15.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_16.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_17.jpg?v=4" alt=""></div>
-        <div class="review-slide slide-store" aria-hidden="true"><img src="./store_18.jpg?v=4" alt=""></div>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_1.jpg?v=4" alt=""></a>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_2.jpg?v=4" alt=""></a>
         <a class="review-slide" href="https://www.instagram.com/stories/highlights/18561185446076058/" target="_blank" aria-hidden="true"><img src="./review_3.jpg?v=4" alt=""></a>
@@ -1008,6 +1041,16 @@ const TICKERS = [
     "status": "개통완료"
   }
 ];
+const storeTrack = document.getElementById("store-track");
+if (storeTrack) {
+  const stripPause = () => storeTrack.classList.add("is-paused");
+  const stripResume = () => storeTrack.classList.remove("is-paused");
+  storeTrack.addEventListener("touchstart", stripPause, { passive: true });
+  storeTrack.addEventListener("touchend", stripResume, { passive: true });
+  storeTrack.addEventListener("touchcancel", stripResume, { passive: true });
+  storeTrack.addEventListener("mouseenter", stripPause);
+  storeTrack.addEventListener("mouseleave", stripResume);
+}
 const tickerEl = document.getElementById("ticker-list");
 [...TICKERS, ...TICKERS].forEach(item => {
   const div = document.createElement("div");
