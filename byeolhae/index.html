@@ -655,7 +655,7 @@
   <div class="wrap">
     <header class="header">
       <div class="header-brand-wrap">
-        <div class="header-brand">별해모바일</div>
+        <div class="header-brand">별해모바일 <span style="font-size:12.5px;font-weight:600;color:var(--gold-muted);">· 상호: 휴대폰성지</span></div>
         <div class="header-address">📍 충청남도 천안시 성성8로 14-62 휴대폰성지</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
@@ -701,8 +701,9 @@
     </div>
 
     <div class="footnote">
-      · 천안 성성동 별해모바일 매장 방문 기준 시세표입니다. (사전예약 · 당일 개통 가능)<br>
-      · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음
+      · 천안 성성동 별해모바일 (정식 상호: 휴대폰성지 · 사업자 626-13-02867 · 승낙번호 PRE0000203576)<br>
+      · 36개월 할부 · 중고폰 반납 · 제휴카드 · 상조 가입 조건 없음<br>
+      · 부가서비스는 선택사항이며 개통 후 중도 해지 시 위약금·지원금 환수 조건 없음
     </div>
   </div>
 
@@ -732,15 +733,22 @@
       </div>
     </div>
     <div class="dl-box">
+      <div class="dl-row"><span>최초 출고가</span><span id="d-msrp"></span></div>
+      <div class="dl-row"><span>이통사 공통지원금 (요금제 기준)</span><span id="d-pub"></span></div>
+      <div class="dl-row"><span>판매점(매장) 추가지원금</span><span id="d-store"></span></div>
+      <div class="dl-row total"><span>최종 단말기 구매가</span><span id="d-net-device"></span></div>
+    </div>
+    <div class="dl-box">
       <div class="dl-row"><span>선택 요금제 (6개월 유지)</span><span id="d-plan-fee"></span></div>
-      <div class="dl-row"><span>필수 보험</span><span id="d-ins-fee"></span></div>
+      <div class="dl-row"><span>단말 보험 (<span id="d-ins-period"></span>)</span><span id="d-ins-fee"></span></div>
       <div class="dl-row"><span>선택 부가서비스</span><span id="d-addon-fee"></span></div>
       <div class="dl-row total"><span>처음 예상 월 요금</span><span id="d-total-monthly"></span></div>
       <div class="dl-row"><span>6개월 뒤 요금제 변경 시</span><span id="d-after-monthly"></span></div>
     </div>
-    <div style="margin-bottom: 16px;">
-      <div style="font-size: 12px; font-weight: 650; color: var(--gold-muted); margin-bottom: 8px;">부가서비스 선택 (체크 해제 시 기기값 반영)</div>
+    <div style="margin-bottom: 12px;">
+      <div style="font-size: 12px; font-weight: 650; color: var(--gold-muted); margin-bottom: 8px;">부가서비스 선택 (유지기간 및 미가입 시 차액)</div>
       <div id="d-addon-list"></div>
+      <div style="font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 8px;">※ 부가서비스 가입은 선택사항이며, 개통 후 중도 해지 시 위약금이나 지원금 환수(반환) 조건은 일체 없습니다.</div>
     </div>
     <button class="btn-gold" onclick="applyToQuote()">이 조건으로 예약 · 문의하기</button>
   </div>
@@ -890,39 +898,39 @@ const TIERS = {
 };
 
 const CARRIER_META = {
-  SK: { label: "SKT", ins: { name: "TAC+6 파손보험", fee: 6500 }, addons: [
-    { name: "우주패스 플러스", fee: 9900, penalty: 5 },
-    { name: "웨이브&데이터", fee: 9900, penalty: 5 },
-    { name: "마이스마트콜", fee: 3500, penalty: 2 }
+  SK: { label: "SKT", ins: { name: "TAC+6 파손보험", fee: 6500, period: "M+1개월" }, addons: [
+    { name: "우주패스 플러스", fee: 9900, penalty: 5, period: "당월+6개월" },
+    { name: "웨이브&데이터", fee: 9900, penalty: 5, period: "당월+6개월" },
+    { name: "마이스마트콜", fee: 3500, penalty: 2, period: "당월+1개월" }
   ]},
-  KT: { label: "KT", ins: { name: "365폰케어", fee: 5900 }, addons: [
-    { name: "필수팩L", fee: 9900, penalty: 15 },
-    { name: "티빙프리미엄 생활구독팩", fee: 21000, penalty: 5 },
-    { name: "디즈니 프리미엄+스타벅스", fee: 13900, penalty: 6 }
+  KT: { label: "KT", ins: { name: "365폰케어", fee: 5900, period: "M+3개월" }, addons: [
+    { name: "필수팩L", fee: 9900, penalty: 15, period: "당월+3개월" },
+    { name: "티빙프리미엄 생활구독팩", fee: 21000, penalty: 5, period: "당월+6개월" },
+    { name: "디즈니 프리미엄+스타벅스", fee: 13900, penalty: 6, period: "당월+6개월" }
   ]},
-  LG: { label: "LG U+", ins: { name: "폰 안심패스", fee: 6200 }, addons: [
-    { name: "V컬러링+벨링콘텐츠", fee: 15400, penalty: 5 },
-    { name: "뮤직벨링+002알뜰5000", fee: 14300, penalty: 5 },
-    { name: "교보문고+구글원", fee: 16500, penalty: 5 }
+  LG: { label: "LG U+", ins: { name: "폰 안심패스", fee: 6200, period: "D+93일" }, addons: [
+    { name: "V컬러링+벨링콘텐츠", fee: 15400, penalty: 5, period: "100일" },
+    { name: "뮤직벨링+002알뜰5000", fee: 14300, penalty: 5, period: "당월+6개월" },
+    { name: "교보문고+구글원", fee: 16500, penalty: 5, period: "100일" }
   ]}
 };
 
 const MODELS = [
-  { cat: "갤럭시", name: "갤럭시 S26", sub: "256G", msrp: 140, SK: [-8, -1], KT: [-24, 7], LG: [-28, -10] },
-  { cat: "갤럭시", name: "갤럭시 S26+", sub: "256G", msrp: 155, SK: [13, 20], KT: [6, 38], LG: [-3, 26] },
-  { cat: "갤럭시", name: "갤럭시 S26 울트라", sub: "256G", msrp: 179, SK: [48, 54], KT: [41, 73], LG: [27, 58] },
-  { cat: "갤럭시", name: "갤럭시 Z플립8", sub: "256G", msrp: 168, SK: [36, 43], KT: [45, 54], LG: [29, 33] },
-  { cat: "갤럭시", name: "갤럭시 Z폴드8", sub: "256G", msrp: 227, SK: [101, 84], KT: [93, 109], LG: [92, 84] },
-  { cat: "갤럭시", name: "갤럭시 Z폴드8 울트라", sub: "256G", msrp: 257, SK: [126, 133], KT: [135, 144], LG: [119, 123] },
-  { cat: "갤럭시", name: "갤럭시 S25", sub: "256G", msrp: 115, SK: [-4, 2], KT: [-14, -2], LG: [-5, -3] },
-  { cat: "갤럭시", name: "갤럭시 S25 엣지", sub: "256G", msrp: 149, SK: [24, -2], KT: [-11, -4], LG: [-9, -1] },
-  { cat: "갤럭시", name: "갤럭시 S26 FE", sub: "256G", msrp: 95, SK: [-11, 20], KT: [16, 19], LG: [22, 22] },
-  { cat: "아이폰", name: "아이폰17", sub: "256G", msrp: 145, SK: [51, 41], KT: [22, 41], LG: [31, 64] },
-  { cat: "아이폰", name: "아이폰17 프로", sub: "256G", msrp: 178, SK: [86, 118], KT: [60, 74], LG: [69, 104] },
-  { cat: "아이폰", name: "아이폰 에어", sub: "256G", msrp: 155, SK: [10, 20], KT: [15, 29], LG: [43, 78] },
-  { cat: "아이폰", name: "아이폰18 프로", sub: "256G", msrp: 199, SK: [87, 100], KT: [73, 99], LG: [68, 87] },
-  { cat: "아이폰", name: "아이폰18 듀오", sub: "256G", msrp: 289, SK: [231, 241], KT: [246, 248], LG: [252, 252] },
-  { cat: "실속폰", name: "갤럭시 퀀텀7", sub: "128G", msrp: 62, SK: [-27, 17], KT: [null, null], LG: [null, null] }
+  { cat: "갤럭시", name: "갤럭시 S26", sub: "256G", msrp: 140, pub: 75, SK: [-8, -1], KT: [-24, 7], LG: [-28, -10] },
+  { cat: "갤럭시", name: "갤럭시 S26+", sub: "256G", msrp: 155, pub: 60, SK: [13, 20], KT: [6, 38], LG: [-3, 26] },
+  { cat: "갤럭시", name: "갤럭시 S26 울트라", sub: "256G", msrp: 179, pub: 60, SK: [48, 54], KT: [41, 73], LG: [27, 58] },
+  { cat: "갤럭시", name: "갤럭시 Z플립8", sub: "256G", msrp: 168, pub: 60, SK: [36, 43], KT: [45, 54], LG: [29, 33] },
+  { cat: "갤럭시", name: "갤럭시 Z폴드8", sub: "256G", msrp: 227, pub: 60, SK: [101, 84], KT: [93, 109], LG: [92, 84] },
+  { cat: "갤럭시", name: "갤럭시 Z폴드8 울트라", sub: "256G", msrp: 257, pub: 60, SK: [126, 133], KT: [135, 144], LG: [119, 123] },
+  { cat: "갤럭시", name: "갤럭시 S25", sub: "256G", msrp: 115, pub: 60, SK: [-4, 2], KT: [-14, -2], LG: [-5, -3] },
+  { cat: "갤럭시", name: "갤럭시 S25 엣지", sub: "256G", msrp: 149, pub: 60, SK: [24, -2], KT: [-11, -4], LG: [-9, -1] },
+  { cat: "갤럭시", name: "갤럭시 S26 FE", sub: "256G", msrp: 95, pub: 50, SK: [-11, 20], KT: [16, 19], LG: [22, 22] },
+  { cat: "아이폰", name: "아이폰17", sub: "256G", msrp: 145, pub: 50, SK: [51, 41], KT: [22, 41], LG: [31, 64] },
+  { cat: "아이폰", name: "아이폰17 프로", sub: "256G", msrp: 178, pub: 45, SK: [86, 118], KT: [60, 74], LG: [69, 104] },
+  { cat: "아이폰", name: "아이폰 에어", sub: "256G", msrp: 155, pub: 50, SK: [10, 20], KT: [15, 29], LG: [43, 78] },
+  { cat: "아이폰", name: "아이폰18 프로", sub: "256G", msrp: 199, pub: 45, SK: [87, 100], KT: [73, 99], LG: [68, 87] },
+  { cat: "아이폰", name: "아이폰18 듀오", sub: "256G", msrp: 289, pub: 45, SK: [231, 241], KT: [246, 248], LG: [252, 252] },
+  { cat: "실속폰", name: "갤럭시 퀀텀7", sub: "128G", msrp: 62, pub: 35, SK: [-27, 17], KT: [null, null], LG: [null, null] }
 ];
 
 let state = { tier: "high", carrier: "ALL", useAddons: true, activeItem: null };
@@ -975,6 +983,7 @@ function openDetail(modelIdx, carrier, typeIdx) {
   const typeLabel = typeIdx === 0 ? "번호이동" : "기기변경";
   state.activeItem = {
     model: `${m.name} ${m.sub}`, carrier, typeLabel,
+    msrp: m.msrp || 0, pub: m.pub || 0,
     basePrice: m[carrier][typeIdx] + t.delta,
     planFee: t.plans[carrier].fee, planName: t.plans[carrier].name,
     checkedAddons: meta.addons.map(() => state.useAddons)
@@ -996,14 +1005,20 @@ function renderDetailCalc() {
     if (checked) addonMonthlySum += a.fee; else penaltySum += a.penalty;
     const row = document.createElement("label");
     row.className = "addon-row";
-    row.innerHTML = `<span><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleModalAddon(${i})"> ${a.name}</span><span style="color:var(--gold-muted); font-size:12px;">월 ${a.fee.toLocaleString()}원 · 미가입 +${a.penalty}만</span>`;
+    row.innerHTML = `<span><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleModalAddon(${i})"> ${a.name} <em style="font-style:normal;color:var(--muted);font-size:11px;">(${a.period})</em></span><span style="color:var(--gold-muted); font-size:12px;">월 ${a.fee.toLocaleString()}원 · 미가입 +${a.penalty}만</span>`;
     listEl.appendChild(row);
   });
   const finalVal = item.basePrice + penaltySum;
+  const storeSupport = Math.max(0, item.msrp - item.pub - finalVal);
+  document.getElementById("d-msrp").textContent = `${item.msrp.toLocaleString()}만원`;
+  document.getElementById("d-pub").textContent = `-${item.pub.toLocaleString()}만원`;
+  document.getElementById("d-store").textContent = `-${storeSupport.toLocaleString()}만원`;
+  document.getElementById("d-net-device").textContent = finalVal <= 0 ? `할부원금 0원 (초과 지원 ${Math.abs(finalVal)}만원)` : `${finalVal}만원`;
   document.getElementById("d-final-price").textContent = `${finalVal}만원`;
-  document.getElementById("d-final-desc").textContent = finalVal <= 0 ? `기기값 0원 + ${Math.abs(finalVal)}만원 지급` : `현금완납 기준`;
+  document.getElementById("d-final-desc").textContent = finalVal <= 0 ? `단말기 할부원금 0원 (초과 지원분 ${Math.abs(finalVal)}만원)` : `출고가-공시-매장지원 적용가`;
   const totalMonthly = item.planFee + meta.ins.fee + addonMonthlySum;
   document.getElementById("d-plan-fee").textContent = `월 ${item.planFee.toLocaleString()}원`;
+  document.getElementById("d-ins-period").textContent = meta.ins.period;
   document.getElementById("d-ins-fee").textContent = `월 ${meta.ins.fee.toLocaleString()}원`;
   document.getElementById("d-addon-fee").textContent = `월 ${addonMonthlySum.toLocaleString()}원`;
   document.getElementById("d-total-monthly").textContent = `월 ${totalMonthly.toLocaleString()}원`;
