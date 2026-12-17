@@ -1199,7 +1199,7 @@ function renderTable() {
           const isHot80 = m.msrp && val <= m.msrp * 0.20;
           const isGood70 = m.msrp && !isHot80 && val <= m.msrp * 0.30;
           const cls = (val <= 0 ? "hot " : "") + (isHot80 ? "hot70" : isGood70 ? "good70" : "");
-          const badgeHtml = isHot80 ? `<span class="hot-badge">HOT</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
+          const badgeHtml = isHot80 ? `<span class="hot-badge">HOT⚡</span>` : (isGood70 ? `<span class="good-badge">good</span>` : "");
           html += `<td class="p-cell col-${c}" onclick="openDetail(${idx}, '${c}', ${typeIdx})">${badgeHtml}<span class="p-val ${cls}">${val}</span></td>`;
         }
       });
