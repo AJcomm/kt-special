@@ -709,9 +709,8 @@
 
   <div class="bottom-bar">
     <div class="bottom-inner">
-      <button class="btn-cta btn-kakao" onclick="openQuoteModal()">방문 예약 · 견적</button>
-      <a class="btn-cta btn-outline" href="https://pf.kakao.com/_xoNxkxhG" target="_blank">카톡 문의</a>
-      <a class="btn-cta btn-call" href="tel:01034347952">전화하기</a>
+      <a class="btn-cta btn-kakao" href="https://pf.kakao.com/_xoNxkxhG" target="_blank">💬 카톡 문의</a>
+      <a class="btn-cta btn-call" href="tel:01034347952">📞 전화하기</a>
     </div>
   </div>
 </div>
@@ -750,24 +749,10 @@
       <div id="d-addon-list"></div>
       <div style="font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 8px;">※ 부가서비스 가입은 선택사항이며, 개통 후 중도 해지 시 위약금이나 지원금 환수(반환) 조건은 일체 없습니다.</div>
     </div>
-    <button class="btn-gold" onclick="applyToQuote()">이 조건으로 예약 · 문의하기</button>
-  </div>
-</div>
-
-<!-- Quote Modal -->
-<div class="modal-backdrop" id="quote-modal">
-  <div class="modal">
-    <div class="modal-top">
-      <span style="font-size: 16px; font-weight: 750; color: var(--gold);">방문 예약 · 견적 신청</span>
-      <button class="close-btn" onclick="closeQuoteModal()">✕</button>
+    <div style="display:flex;gap:8px;">
+      <a class="btn-gold" href="https://pf.kakao.com/_xoNxkxhG" target="_blank" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">💬 카톡 문의</a>
+      <a class="btn-gold" href="tel:01034347952" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;background:#1a2b49;color:var(--gold);border:1px solid var(--gold-border);">📞 전화하기</a>
     </div>
-    <form onsubmit="submitQuote(event)">
-      <div class="form-group"><label>희망 기종</label><input type="text" id="q-model" value="갤럭시 S26 256G" required></div>
-      <div class="form-group"><label>통신사 · 가입유형</label><input type="text" id="q-carrier" value="LG U+ 번호이동"></div>
-      <div class="form-group"><label>성함 또는 닉네임</label><input type="text" id="q-name" placeholder="예: 홍길동" required></div>
-      <div class="form-group"><label>연락처</label><input type="tel" id="q-phone" placeholder="010-0000-0000" required></div>
-      <button type="submit" class="btn-gold">신청 완료하기</button>
-    </form>
   </div>
 </div>
 
