@@ -742,7 +742,6 @@
       <div class="dl-row"><span>단말 보험 (<span id="d-ins-period"></span>)</span><span id="d-ins-fee"></span></div>
       <div class="dl-row"><span>선택 부가서비스</span><span id="d-addon-fee"></span></div>
       <div class="dl-row total"><span>처음 예상 월 요금</span><span id="d-total-monthly"></span></div>
-      <div class="dl-row"><span>6개월 뒤 요금제 변경 시</span><span id="d-after-monthly"></span></div>
     </div>
     <div style="margin-bottom: 12px;">
       <div style="font-size: 12px; font-weight: 650; color: var(--gold-muted); margin-bottom: 8px;">부가서비스 선택 (유지기간 및 미가입 시 차액)</div>
@@ -1007,7 +1006,6 @@ function renderDetailCalc() {
   document.getElementById("d-ins-fee").textContent = `월 ${meta.ins.fee.toLocaleString()}원`;
   document.getElementById("d-addon-fee").textContent = `월 ${addonMonthlySum.toLocaleString()}원`;
   document.getElementById("d-total-monthly").textContent = `월 ${totalMonthly.toLocaleString()}원`;
-  document.getElementById("d-after-monthly").textContent = `약 50,000원`;
 }
 
 function toggleModalAddon(i) { state.activeItem.checkedAddons[i] = !state.activeItem.checkedAddons[i]; renderDetailCalc(); }
