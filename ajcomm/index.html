@@ -970,10 +970,18 @@
 
   /* 인트로 화이트 페이퍼 카드 */
   #step-intro .live-inquiry-box {
+    display: flex; width: 100%; max-width: 354px; justify-content: center;
     background: #FFFDFB; border: 1px solid rgba(12, 10, 10, 0.28);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+    padding: 9px 10px; gap: 8px;
   }
-  #step-intro .live-inquiry-sub { color: #6B5B58; }
+  #step-intro .live-counselor { padding-right: 9px; }
+  #step-intro .live-inquiry-top { flex-wrap: nowrap; gap: 4px; font-size: 12px; white-space: nowrap; }
+  #step-intro .live-inquiry-sub { color: #6B5B58; font-size: 10.5px; white-space: nowrap; }
+  @media (max-width: 375px) {
+    #step-intro .live-inquiry-top { font-size: 11.4px; gap: 3px; }
+    #step-intro .live-inquiry-sub { font-size: 10px; }
+  }
   #step-intro .channel-pills { margin: 10px 0; }
   #step-intro .channel-pill {
     background: #FFFDFB; border-color: rgba(12, 10, 10, 0.28);
