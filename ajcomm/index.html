@@ -3,44 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>에이제이컴 | 휴대폰 가격 시세표</title>
+<title>폰의본질 | Phone's 本質 · 휴대폰 가격 시세표</title>
+<meta name="description" content="폰의본질 — 안 사도 됩니다. 다만, 기준과 본질은 알고 사세요. KAIT 공식인증 온라인 판매점(사전승낙서) 비대면 휴대폰 가격 시세표">
+<meta name="theme-color" content="#B81F1A">
+<link rel="icon" type="image/png" href="phone_bonjil_logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="폰의본질">
+<meta property="og:title" content="폰의본질 | Phone's 本質 · 휴대폰 가격 시세표">
+<meta property="og:description" content="안 사도 됩니다. 다만, 기준과 본질은 알고 사세요. — 폰의본질 비대면 휴대폰 가격 시세표">
+<meta property="og:url" content="https://ajcomm.github.io/kt-special/ajcomm/">
+<meta property="og:image" content="https://ajcomm.github.io/kt-special/ajcomm/phone_bonjil_logo.png">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root {
-    --bg: #f8f3ec;
+    /* Phone's 本質 — deep red · jet black · pure white editorial theme */
+    --bg: #ffffff;
     --surface: #ffffff;
     --surface-soft: #ffffff;
-    --gold: #174c34;
-    --gold-muted: #216345;
-    --gold-border: rgba(23, 76, 52, 0.18);
-    --gold-glow: rgba(23, 76, 52, 0.14);
-    --white: #1e2420;
-    --slate-border: #dfd4c7;
-    --muted: #5c665f;
-    --hot: #c92a2a;
-  }
-  .xmas-garland {
-    height: 4px;
-    width: 100%;
-    background: repeating-linear-gradient(90deg, #c92a2a 0 28px, #174c34 28px 56px, #d4a017 56px 76px);
-    position: fixed; top: 0; left: 0; z-index: 60;
-  }
-  .xmas-snow {
-    position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden;
-  }
-  .xmas-flake {
-    position: absolute; top: -18px;
-    color: rgba(201, 42, 42, 0.22);
-    font-size: 13px;
-    animation: xmasFall linear infinite;
-  }
-  .xmas-flake.green { color: rgba(23, 76, 52, 0.22); }
-  .xmas-flake.gold { color: rgba(212, 160, 23, 0.35); }
-  @keyframes xmasFall {
-    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-    15% { opacity: 0.9; }
-    85% { opacity: 0.85; }
-    100% { transform: translateY(100vh) rotate(220deg); opacity: 0; }
+    --gold: #B81F1A;                       /* primary accent : deep red */
+    --gold-muted: #8E1612;                 /* darker red for small labels */
+    --gold-border: #E4E4E4;               /* neutral hairline border */
+    --gold-glow: rgba(184, 31, 26, 0.18);
+    --white: #111111;                      /* ink text colour */
+    --slate-border: #E4E4E4;
+    --muted: #6B6663;
+    --hot: #B81F1A;
+    --ink: #111111;
+    --red: #B81F1A;
+    --line: #E4E4E4;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -71,47 +64,6 @@
     position: relative;
     z-index: 2;
   }
-  .xmas-bg-decor {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .xmas-deco {
-    position: absolute;
-    opacity: 0.62;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
-    user-select: none;
-  }
-  .xmas-deco.santa { top: 22px; right: 8px; font-size: 64px; opacity: 0.72; transform: rotate(8deg); animation: xmasBob 4.2s ease-in-out infinite; }
-  .xmas-deco.tree-l { bottom: 8px; left: 4px; font-size: 80px; opacity: 0.68; }
-  .xmas-deco.tree-r { bottom: 10px; right: 6px; font-size: 70px; opacity: 0.62; }
-  .xmas-deco.snowman { bottom: 10px; left: 74px; font-size: 54px; opacity: 0.7; }
-  .xmas-deco.gift-1 { bottom: 10px; right: 70px; font-size: 44px; opacity: 0.72; transform: rotate(-10deg); }
-  .xmas-deco.gift-2 { top: 28px; left: 10px; font-size: 46px; opacity: 0.6; transform: rotate(-12deg); }
-  @keyframes xmasBob {
-    0%, 100% { transform: translateY(0) rotate(8deg); }
-    50% { transform: translateY(-6px) rotate(4deg); }
-  }
-  .xmas-sleigh {
-    position: absolute;
-    top: 28%;
-    right: -240px;
-    width: 190px;
-    height: 68px;
-    opacity: 0.9;
-    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.14));
-    display: block;
-  }
-  .xmas-sleigh svg { width: 100%; height: 100%; display: block; }
-  @keyframes sleighGlide {
-    0% { transform: translateX(0) translateY(0) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); opacity: 0; }
-    8% { opacity: 0.9; }
-    50% { transform: translateX(-72vw) translateY(var(--sleigh-dy, -60px)) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); }
-    92% { opacity: 0.9; }
-    100% { transform: translateX(-148vw) translateY(var(--sleigh-dy2, -120px)) scale(var(--sleigh-scale, 1)) rotate(var(--sleigh-rot, 0deg)); opacity: 0; }
-  }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
   .eyebrow {
@@ -126,13 +78,13 @@
   }
   .headline {
     font-size: 30px;
-    font-weight: 650;
+    font-weight: 700;
     letter-spacing: -0.7px;
     line-height: 1.35;
     margin: 0 0 10px;
-    color: var(--gold);
+    color: var(--white);
   }
-  .headline strong { font-weight: 800; }
+  .headline strong { font-weight: 850; color: var(--gold); }
   .subcopy {
     font-size: 15px;
     color: var(--white);
@@ -181,7 +133,7 @@
   .feed-row small { color: var(--gold); font-size: 12px; font-weight: 600; }
   .ticker-new {
     display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 4px;
-    background: #ff4d4d; color: #fff; font-size: 9.5px; font-weight: 800; vertical-align: middle;
+    background: var(--gold); color: #fff; font-size: 9.5px; font-weight: 800; vertical-align: middle;
   }
 
   .btn-gold {
@@ -190,11 +142,13 @@
     border-radius: 20px;
     padding: 16px;
     background: var(--gold);
-    color: var(--bg);
+    color: #ffffff;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     cursor: pointer;
     font-family: inherit;
+    box-shadow: 0 6px 16px rgba(184, 31, 26, 0.22);
   }
   .btn-gold:active { opacity: 0.9; }
 
@@ -274,17 +228,26 @@
     justify-content: space-between;
     align-items: center;
   }
-  .header-brand { font-size: 17px; font-weight: 750; color: var(--gold); }
+  .header-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font-family: inherit; font-size: 17px; font-weight: 800;
+    color: var(--white); letter-spacing: -0.02em;
+  }
+  .header-brand:active { opacity: 0.72; }
   .header-pill {
     font-size: 12px;
-    color: var(--gold);
-    border: 1px solid var(--gold-border);
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--ink);
+    border: 1px solid var(--ink);
     border-radius: 25px;
     padding: 4px 12px;
+    white-space: nowrap;
   }
 
   .intro-block { padding: 20px 0 14px; text-align: center; }
-  .intro-block h1 { font-size: 24px; font-weight: 750; margin: 0 0 6px; color: var(--gold); letter-spacing: -0.5px; }
+  .intro-block h1 { font-size: 24px; font-weight: 800; margin: 0 0 6px; color: var(--white); letter-spacing: -0.5px; }
   .intro-block p { font-size: 13px; color: var(--muted); margin: 0; }
 
   /* Controls */
@@ -325,14 +288,14 @@
     border-radius: 25px;
     padding: 5px 12px;
     font-size: 13px;
-    font-weight: 500;
-    color: var(--gold-muted);
+    font-weight: 600;
+    color: var(--white);
     cursor: pointer;
     font-family: inherit;
   }
   .c-link.active {
     background: var(--gold);
-    color: var(--bg);
+    color: #ffffff;
     border-color: var(--gold);
     font-weight: 700;
   }
@@ -355,46 +318,47 @@
   /* Table */
   .table-card {
     background: var(--surface-soft);
-    border: 1.5px solid rgba(23, 76, 52, 0.35);
+    border: 1.5px solid #111111;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(23, 76, 52, 0.06);
+    box-shadow: 0 2px 10px rgba(17, 17, 17, 0.06);
   }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td {
     padding: 10px 3px;
     text-align: center;
-    border-bottom: 1px solid #d2cbc0;
-    border-right: 1px solid #e2dcd2;
+    border-bottom: 1px solid #E5E5E5;
+    border-right: 1px solid #ECECEC;
   }
   th:last-child, td:last-child { border-right: none; }
   tbody tr:last-child td { border-bottom: none; }
   thead th {
     font-size: 12px;
     font-weight: 800;
-    color: var(--gold);
-    background: #eaf1ec;
-    border-bottom: 1px solid #c4d1c9;
+    color: #ffffff;
+    background: #111111;
+    border-bottom: 1px solid #111111;
   }
-  .th-model { width: 30%; text-align: left; padding-left: 12px; color: var(--gold); border-right: 1.5px solid #b8c6bd; }
-  .model-cell { text-align: left; padding-left: 12px; border-right: 1.5px solid #b8c6bd; }
+  .th-model { width: 30%; text-align: left; padding-left: 12px; color: #ffffff; border-right: 1px solid rgba(255, 255, 255, 0.28); }
+  .model-cell { text-align: left; padding-left: 12px; border-right: 1px solid rgba(17, 17, 17, 0.32); }
   .subhead th {
     font-size: 11px;
     font-weight: 650;
-    color: #3f4a43;
-    background: #f4f7f5;
+    color: #333333;
+    background: #F4F4F4;
     padding: 6px 2px 7px;
-    border-bottom: 1.5px solid rgba(23, 76, 52, 0.35);
+    border-bottom: 1.5px solid #111111;
   }
   .cat-row td {
     text-align: left;
     padding: 9px 12px 7px;
     font-size: 12px;
     font-weight: 800;
+    letter-spacing: 0.01em;
     color: var(--gold);
-    background: rgba(23, 76, 52, 0.09);
-    border-top: 1px solid rgba(23, 76, 52, 0.25);
-    border-bottom: 1.5px solid rgba(23, 76, 52, 0.28);
+    background: #F7F7F7;
+    border-top: 1px solid #111111;
+    border-bottom: 1px solid #D9D9D9;
     border-right: none;
   }
   .cat-title {
@@ -417,17 +381,17 @@
   .m-name { font-size: 13px; font-weight: 650; color: var(--white); display: block; word-break: keep-all; }
   .m-sub { font-size: 11px; color: var(--muted); }
   .p-cell { cursor: pointer; transition: background .12s; }
-  .p-cell:hover { background: rgba(23, 76, 52, 0.08); }
+  .p-cell:hover { background: rgba(184, 31, 26, 0.06); }
   .p-val { font-size: 15px; font-weight: 700; color: var(--white); display: block; line-height: 1.2; }
   .p-val.hot { color: var(--gold); font-weight: 850; }
-  .p-val.good70 { font-size: 15.5px; font-weight: 800; color: var(--gold); }
-  .p-val.hot70 { font-size: 17px; font-weight: 850; color: #ff4d4f; }
-  .p-val.na { color: rgba(92, 102, 95, 0.45); font-size: 11px; font-weight: 500; }
+  .p-val.good70 { font-size: 15.5px; font-weight: 800; color: var(--white); }
+  .p-val.hot70 { font-size: 17px; font-weight: 850; color: var(--gold); }
+  .p-val.na { color: rgba(17, 17, 17, 0.32); font-size: 11px; font-weight: 500; }
   .hot-badge {
     display: inline-block;
     font-size: 8.5px;
     font-weight: 900;
-    color: #ff4d4f;
+    color: var(--gold);
     letter-spacing: 0.2px;
     line-height: 1;
     margin-bottom: 1px;
@@ -437,7 +401,7 @@
     display: inline-block;
     font-size: 8.5px;
     font-weight: 900;
-    color: #059669;
+    color: var(--white);
     letter-spacing: 0.2px;
     line-height: 1;
     margin-bottom: 1px;
@@ -458,8 +422,8 @@
   /* Bottom Bar (Exact Byeolhae Buttons) */
   .bottom-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    background: rgba(16, 33, 59, 0.95); backdrop-filter: blur(10px);
-    border-top: 1px solid var(--gold-border); padding: 10px 16px;
+    background: rgba(17, 17, 17, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 16px;
   }
   .bottom-inner {
     max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr 0.85fr; gap: 8px;
@@ -468,14 +432,14 @@
     border-radius: 20px; padding: 12px 8px; font-size: 14px; font-weight: 650;
     cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; font-family: inherit;
   }
-  .btn-kakao { background: var(--gold); color: var(--bg); border: 1px solid var(--gold); }
+  .btn-kakao { background: var(--gold); color: #ffffff; border: 1px solid var(--gold); }
   .btn-call { background: var(--surface); color: var(--white); border: 1px solid var(--slate-border); }
   .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold-border); }
   .bottom-bar .btn-outline { color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
 
   /* Byeolhae Detail Modal */
   .modal-backdrop {
-    position: fixed; inset: 0; z-index: 60; background: rgba(7, 15, 29, 0.78);
+    position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72);
     display: none; align-items: flex-end; justify-content: center;
   }
   .modal-backdrop.open { display: flex; }
@@ -493,9 +457,9 @@
   .bh-meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
   .bh-circle {
     width: 164px; height: 164px; margin: 0 auto 8px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 220, 98, 0.16) 0%, rgba(16, 33, 59, 0.9) 75%);
+    background: radial-gradient(circle, #ffffff 0%, #F7EFEE 100%);
     border: 2px solid var(--gold);
-    box-shadow: 0 0 36px var(--gold-glow);
+    box-shadow: 0 0 28px var(--gold-glow);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .bh-circle small { font-size: 11px; color: var(--muted); }
@@ -508,7 +472,7 @@
     padding: 12px 0;
     margin: 14px 0;
   }
-  .dl-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; color: var(--gold-muted); }
+  .dl-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; color: var(--muted); }
   .dl-row span:last-child { font-weight: 700; color: var(--white); }
   .dl-row.total span:last-child { font-size: 16px; font-weight: 800; color: var(--gold); }
 
@@ -533,7 +497,7 @@
     border-radius: 14px;
     background: #ffffff;
     border: 1px solid var(--slate-border);
-    box-shadow: 0 2px 10px rgba(16, 42, 76, 0.06);
+    box-shadow: 0 2px 10px rgba(17, 17, 17, 0.06);
   }
   .partner-track {
     display: flex;
@@ -554,8 +518,8 @@
     justify-content: center;
     height: 36px;
     border-radius: 10px;
-    background: #f8fafc;
-    border: 1px solid rgba(15, 23, 42, 0.06);
+    background: #F7F7F7;
+    border: 1px solid rgba(17, 17, 17, 0.08);
     padding: 4px 7px;
   }
   .partner-badge img { width: 100%; height: 22px; object-fit: contain; object-position: center; display: block; }
@@ -575,7 +539,7 @@
   .partner-badge {
     display: flex; align-items: center; justify-content: center;
     padding: 5px 2px; border-radius: 8px;
-    background: #f8fafc; border: 1px solid #e6ebf2;
+    background: #F7F7F7; border: 1px solid #E8E8E8;
     animation: partnerGlow 2.4s ease-in-out infinite;
   }
   .partner-badge img { width: 100%; height: 22px; object-fit: contain; object-position: center; display: block; }
@@ -586,7 +550,7 @@
   .hero-cert-badge {
     display: inline-flex; align-items: center; gap: 7px;
     padding: 6px 14px; margin-bottom: 14px; border-radius: 999px;
-    border: 1px solid var(--gold-border); background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(184, 31, 26, 0.35); background: #ffffff;
     color: var(--gold); font-size: 12px; font-weight: 700; text-decoration: none;
   }
   .hero-cert-badge img { height: 15px; width: auto; display: block; }
@@ -595,45 +559,40 @@
     margin: 4px 0 8px; text-align: left;
   }
   .hero-logo {
-    width: 72px; height: 72px; border-radius: 18px; object-fit: cover; flex-shrink: 0;
-    border: 1px solid var(--gold-border);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    width: 92px; height: 92px; border-radius: 20px; object-fit: cover; flex-shrink: 0;
+    border: 1px solid rgba(17, 17, 17, 0.16);
+    box-shadow: 0 8px 20px rgba(17, 17, 17, 0.20);
   }
   .hero-logo-wrap {
     position: relative;
     display: inline-block;
     flex-shrink: 0;
   }
-  .hero-santa-hat {
-    position: absolute;
-    top: -17px;
-    right: -13px;
-    width: 40px;
-    height: 36px;
-    transform: rotate(18deg);
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
-    pointer-events: none;
-    z-index: 3;
-  }
   .hero-row .headline {
     margin: 0; text-align: left; font-size: 26px; line-height: 1.24;
   }
   .hero-slogan {
-    font-size: 16px; font-weight: 850; color: #ff5252;
-    letter-spacing: -0.02em; margin: 12px 0 6px;
-    animation: sloganFlash 1.25s ease-in-out infinite;
+    display: inline-block;
+    font-size: 15px; font-weight: 800; color: #ffffff;
+    background: var(--gold);
+    border-radius: 14px;
+    padding: 9px 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    word-break: keep-all;
+    margin: 12px 0 8px;
   }
   .live-inquiry-box {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
     padding: 10px 15px; margin: 6px auto 2px;
-    border-radius: 16px; border: 1px solid rgba(229, 57, 53, 0.35);
+    border-radius: 16px; border: 1px solid rgba(184, 31, 26, 0.30);
     background: #ffffff;
-    box-shadow: 0 2px 10px rgba(16, 42, 76, 0.06);
-    font-size: 12.5px; color: #151c24; text-align: left;
+    box-shadow: 0 2px 10px rgba(17, 17, 17, 0.06);
+    font-size: 12.5px; color: #111111; text-align: left;
   }
   .live-counselor {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    padding-right: 11px; border-right: 1px solid rgba(16, 42, 76, 0.14);
+    padding-right: 11px; border-right: 1px solid rgba(17, 17, 17, 0.12);
     flex-shrink: 0;
   }
   .live-inquiry-icon {
@@ -655,7 +614,7 @@
   .live-badge {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 2px 6px; border-radius: 6px;
-    background: #ff3b30; color: #fff;
+    background: var(--gold); color: #fff;
     font-size: 10px; font-weight: 850; letter-spacing: 0.04em;
     animation: livePulse 1.3s ease-in-out infinite;
   }
@@ -666,10 +625,6 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0.6; }
   }
-  @keyframes sloganFlash {
-    0%, 100% { color: #e53935; text-shadow: 0 0 8px rgba(229, 57, 53, 0.25); opacity: 1; }
-    50% { color: #ff6b6b; text-shadow: 0 0 12px rgba(229, 57, 53, 0.35); opacity: 0.78; }
-  }
   .channel-pills {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
     margin: 14px 0 18px;
@@ -678,12 +633,12 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     padding: 8px 2px; border-radius: 12px;
     border: 1px solid var(--slate-border); background: #ffffff;
-    box-shadow: 0 2px 8px rgba(16, 42, 76, 0.05);
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.05);
     color: var(--white); font-size: 10.5px; font-weight: 650; text-decoration: none;
     white-space: nowrap;
     transition: border-color .15s ease, background .15s ease;
   }
-  .channel-pill:active { background: #eef2f7; }
+  .channel-pill:active { background: #F4F4F4; }
   .channel-pill svg { width: 18px; height: 18px; flex-shrink: 0; display: block; }
 
   /* Daangn Sinbuldang real review marquee (main view top) */
@@ -708,7 +663,7 @@
     gap: 6px;
     font-size: 13px;
     font-weight: 750;
-    color: var(--gold);
+    color: var(--white);
     letter-spacing: -0.2px;
     white-space: nowrap;
   }
@@ -741,7 +696,7 @@
     font-size: 11.5px;
     font-weight: 800;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(23, 76, 52, 0.22);
+    box-shadow: 0 2px 6px rgba(184, 31, 26, 0.25);
   }
   .review-marquee {
     position: relative;
@@ -774,7 +729,7 @@
     overflow: hidden;
     background: #ffffff;
     border: 1px solid var(--slate-border);
-    box-shadow: 0 4px 12px rgba(23, 76, 52, 0.10);
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.08);
   }
   .review-card img {
     display: block;
@@ -835,76 +790,6 @@
 </style>
 </head>
 <body>
-<div class="xmas-garland" aria-hidden="true"></div>
-<div class="xmas-bg-decor" aria-hidden="true">
-  <div class="xmas-sleigh" aria-hidden="true">
-    <svg viewBox="0 0 220 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Reins -->
-      <path d="M36 42 Q85 48 124 44" stroke="#b45309" stroke-width="1.6" stroke-dasharray="3 2"/>
-      <!-- Front Reindeer (facing left) -->
-      <g transform="translate(8, 22)">
-        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#8b5a2b"/>
-        <path d="M18 32 L14 45 M22 33 L21 45 M31 33 L33 45 M35 32 L40 44" stroke="#6d431d" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="15" cy="18" rx="6.5" ry="5" fill="#8b5a2b"/>
-        <circle cx="9" cy="18" r="2.4" fill="#ef4444"/>
-        <path d="M16 13 L13 5 M13 8 L10 6 M18 13 L21 6" stroke="#5c3a1a" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="14" cy="17" r="1" fill="#111"/>
-      </g>
-      <!-- Second Reindeer (facing left) -->
-      <g transform="translate(52, 24)">
-        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#9c6633"/>
-        <path d="M18 32 L14 45 M22 33 L21 45 M31 33 L33 45 M35 32 L40 44" stroke="#754922" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="15" cy="18" rx="6.5" ry="5" fill="#9c6633"/>
-        <circle cx="9" cy="18" r="2.2" fill="#ef4444"/>
-        <path d="M16 13 L13 5 M13 8 L10 6 M18 13 L21 6" stroke="#5c3a1a" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="14" cy="17" r="1" fill="#111"/>
-      </g>
-      <!-- Gift Sack behind Santa -->
-      <ellipse cx="176" cy="40" rx="14" ry="13" fill="#174c34"/>
-      <rect x="166" y="25" width="12" height="10" rx="2" fill="#f59e0b"/>
-      <path d="M172 25 V35 M166 30 H178" stroke="#c92a2a" stroke-width="1.8"/>
-      <!-- Full-body Santa sitting inside sleigh -->
-      <g transform="translate(132, 14)">
-        <!-- Red Coat Body -->
-        <path d="M10 24 C10 18, 28 18, 30 28 L30 40 H8 Z" fill="#dc2626"/>
-        <!-- White Trim & Belt -->
-        <rect x="8" y="32" width="22" height="3.5" fill="#1f2937"/>
-        <rect x="15" y="31.5" width="5" height="4.5" rx="0.8" fill="#fbbf24"/>
-        <!-- Arm holding reins -->
-        <path d="M12 25 L3 30" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="2" cy="30" r="2.6" fill="#ffffff"/>
-        <!-- Head & Beard -->
-        <circle cx="19" cy="15" r="7" fill="#fde68a"/>
-        <path d="M12 16 C12 24, 26 24, 26 16 Z" fill="#ffffff"/>
-        <circle cx="16.5" cy="14" r="1" fill="#111"/>
-        <!-- Santa Hat -->
-        <path d="M12 12 C14 3, 25 2, 30 9 L26 13 Z" fill="#dc2626"/>
-        <rect x="11" y="10" width="16" height="4" rx="2" fill="#ffffff"/>
-        <circle cx="30" cy="9" r="2.6" fill="#ffffff"/>
-      </g>
-      <!-- Sleigh Body & Runners -->
-      <path d="M116 44 C118 58, 128 62, 142 62 H186 C196 62, 202 52, 200 38 C193 38, 190 46, 182 46 H134 C126 46, 122 40, 116 44 Z" fill="#c92a2a" stroke="#fbbf24" stroke-width="2"/>
-      <path d="M108 66 C112 72, 120 72, 126 68 H194 C202 68, 206 64, 206 60" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
-      <path d="M136 62 V68 M176 62 V68" stroke="#d4a017" stroke-width="2.5"/>
-    </svg>
-  </div>
-  <span class="xmas-deco santa">🎅</span>
-  <span class="xmas-deco gift-2">🎁</span>
-  <span class="xmas-deco tree-l">🎄</span>
-  <span class="xmas-deco snowman">⛄</span>
-  <span class="xmas-deco gift-1">🎁</span>
-  <span class="xmas-deco tree-r">🎄</span>
-</div>
-<div class="xmas-snow" aria-hidden="true">
-  <span class="xmas-flake" style="left:6%;animation-duration:9s;animation-delay:0s;">❄</span>
-  <span class="xmas-flake green" style="left:18%;animation-duration:12s;animation-delay:2s;">✦</span>
-  <span class="xmas-flake gold" style="left:31%;animation-duration:10s;animation-delay:1s;">❄</span>
-  <span class="xmas-flake" style="left:47%;animation-duration:11s;animation-delay:3.5s;">✦</span>
-  <span class="xmas-flake green" style="left:62%;animation-duration:9.5s;animation-delay:0.8s;">❄</span>
-  <span class="xmas-flake gold" style="left:78%;animation-duration:13s;animation-delay:2.5s;">✦</span>
-  <span class="xmas-flake" style="left:90%;animation-duration:10.5s;animation-delay:1.7s;">❄</span>
-</div>
-
 <!-- 1. Intro -->
 <section id="step-intro" class="stage">
   <div class="stage-inner">
@@ -931,17 +816,11 @@
     <a class="hero-cert-badge" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000189449&YN=1" target="_blank" rel="noopener"><img src="logo_kait.svg" alt="KAIT">KAIT 공식인증 온라인 판매점 (사전승낙서) ↗</a>
     <div class="hero-row">
       <div class="hero-logo-wrap">
-        <svg class="hero-santa-hat" viewBox="0 0 64 56" aria-hidden="true">
-          <path d="M12 40 C16 14, 38 6, 52 16 C44 19, 44 30, 48 40 Z" fill="#d92626"/>
-          <path d="M12 40 C18 22, 32 13, 44 14 C34 17, 29 27, 26 40 Z" fill="#ef4444"/>
-          <rect x="6" y="37" width="46" height="12" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
-          <circle cx="53" cy="18" r="6.5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.2"/>
-        </svg>
-        <img class="hero-logo" src="ajcomm_logo.png" alt="에이제이컴 로고">
+        <img class="hero-logo" src="phone_bonjil_logo.png" alt="폰의본질 로고">
       </div>
-      <h1 class="headline">안녕하세요!<br><strong>에이제이컴</strong>입니다</h1>
+      <h1 class="headline">안녕하세요!<br><strong>폰의본질</strong>입니다</h1>
     </div>
-    <p class="hero-slogan">"가격은 정직하게, 조건은 없게, 개통은 집에서"</p>
+    <p class="hero-slogan">안 사도 됩니다.<br>다만, 기준과 본질은 알고 사세요.</p>
     <div style="text-align:center;">
       <div class="live-inquiry-box">
         <div class="live-counselor">
@@ -958,7 +837,7 @@
       </div>
     </div>
     <div class="channel-pills">
-      <a class="channel-pill" href="https://pf.kakao.com/_xoNxkxhG/chat" target="_blank" rel="noopener">
+      <a class="channel-pill" href="https://pf.kakao.com/_xjRFxiX/chat" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#FEE500"/><path d="M12 6C8.13 6 5 8.46 5 11.5c0 1.96 1.3 3.68 3.26 4.65l-.66 2.42c-.06.21.18.38.36.26l2.88-1.91c.38.05.77.08 1.16.08 3.87 0 7-2.46 7-5.5S15.87 6 12 6z" fill="#3A1D1D"/></svg>
         <span>카톡채널</span>
       </a>
@@ -982,7 +861,7 @@
 
     <div class="feed-wrap">
       <div class="feed-label" style="margin-bottom:4px;"><span>12월 구매고객님 감사합니다!</span><span style="color:var(--gold);font-weight:750;">12월 누적 214건</span></div>
-      <div style="font-size:12.5px;font-weight:850;color:#ff5252;margin-bottom:8px;text-align:right;letter-spacing:-0.01em;">2026년 누적 판매량 4,014건</div>
+      <div style="font-size:12.5px;font-weight:850;color:var(--red);margin-bottom:8px;text-align:right;letter-spacing:-0.01em;">2026년 누적 판매량 4,014건</div>
       <div class="feed-window"><div class="feed-list" id="ticker-list"></div></div>
     </div>
 
@@ -1028,10 +907,10 @@
 <div id="main-view" class="hidden">
   <div class="wrap">
     <header class="header">
-      <div class="header-brand" style="display:flex;align-items:center;gap:8px;"><img src="ajcomm_logo.png" alt="에이제이컴" style="width:26px;height:26px;border-radius:7px;object-fit:cover;"><span>에이제이컴</span></div>
+      <button type="button" class="header-brand" onclick="goIntro()" aria-label="폰의본질 첫 화면으로 돌아가기"><img src="phone_bonjil_logo.png" alt="폰의본질" style="width:26px;height:26px;border-radius:7px;object-fit:cover;"><span>폰의본질</span></button>
       <div style="display:flex;align-items:center;gap:6px;">
-        <a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000189449&YN=1" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--gold-border);background:rgba(244,220,98,0.12);color:var(--gold);font-size:11px;font-weight:700;text-decoration:none;">🛡️ 사전승낙서 ↗</a>
-        <div class="header-pill">12월 12일 비대면 시세</div>
+        <a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000189449&YN=1" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(184,31,26,0.30);background:rgba(184,31,26,0.06);color:var(--red);font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;">🛡️ 사전승낙서 ↗</a>
+        <div class="header-pill">12월 22일 비대면 시세</div>
       </div>
     </header>
 
@@ -1243,7 +1122,7 @@
   <div class="bottom-bar">
     <div class="bottom-inner">
       <button class="btn-cta btn-kakao" onclick="openQuoteModal()">비대면 견적 신청</button>
-      <button class="btn-cta btn-outline" onclick="alert('통합 카카오톡 채널 연결 예정입니다.')">카톡 문의</button>
+      <a class="btn-cta btn-outline" href="https://pf.kakao.com/_xjRFxiX/chat" target="_blank" rel="noopener">카톡 문의</a>
       <a class="btn-cta btn-call" href="tel:01034347952">전화하기</a>
     </div>
   </div>
@@ -1496,33 +1375,18 @@ if (counselorEl) {
   counselorEl.textContent = num + "번 상담원";
 }
 
-const sleighEl = document.querySelector(".xmas-sleigh");
-function startSleighFlight() {
-  if (!sleighEl) return;
-  sleighEl.style.animation = "none";
-  void sleighEl.offsetWidth;
-  const topPct = 12 + Math.floor(Math.random() * 64);
-  const endDy = Math.round(Math.random() * 440 - 220);
-  const midDy = Math.round(endDy * 0.5 + (Math.random() * 36 - 18));
-  const rotDeg = (-endDy / 14).toFixed(1) + "deg";
-  const scale = (0.78 + Math.random() * 0.38).toFixed(2);
-  const dur = (8.5 + Math.random() * 4.0).toFixed(1) + "s";
-  sleighEl.style.top = topPct + "%";
-  sleighEl.style.setProperty("--sleigh-dy", midDy + "px");
-  sleighEl.style.setProperty("--sleigh-dy2", endDy + "px");
-  sleighEl.style.setProperty("--sleigh-rot", rotDeg);
-  sleighEl.style.setProperty("--sleigh-scale", scale);
-  sleighEl.style.animation = `sleighGlide ${dur} linear 1 forwards`;
-}
-if (sleighEl) {
-  startSleighFlight();
-  sleighEl.addEventListener("animationend", startSleighFlight);
-}
-
 function goStep(name) {
   ["step-intro", "step-question", "step-loading", "main-view"].forEach(id => document.getElementById(id).classList.add("hidden"));
   if (name === "main") document.getElementById("main-view").classList.remove("hidden");
   else document.getElementById("step-" + name).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function goIntro() {
+  goStep("intro");
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
 }
 
 function selectFeeAndLoad(tier) {
