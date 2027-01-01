@@ -501,15 +501,15 @@
 <button class="secret-dot" id="secretDot" aria-label="설정" tabindex="-1"></button>
 <div class="secret-panel" id="secretPanel">
   <div class="sp-head"><span class="sp-lock">🔒</span><b>비밀 지정</b><button class="x" id="spClose" title="닫기">✕</button></div>
-  <span class="sp-label" id="spIdLabel">3등으로 지정할 아이디</span>
+  <span class="sp-label" id="spIdLabel">1등으로 지정할 아이디</span>
   <input class="sp-input" id="spId" list="spList" spellcheck="false" placeholder="@아이디 입력 (또는 목록 선택)" />
   <datalist id="spList"></datalist>
   <div class="sp-row">
     <label class="switch"><input type="checkbox" id="spOn"><span class="track"></span></label>
-    <span id="spOnLabel">다음 추첨 3등 지정</span>
+    <span id="spOnLabel">1등 지정</span>
   </div>
   <div class="sp-status" id="spStatus">지정 없음</div>
-  <div class="sp-note">지정은 돌림판이 멈춘 뒤 자동으로 해제됩니다 · <b>Shift + S</b> 로 열고 닫기</div>
+  <div class="sp-note">지정은 1등 당첨 시 자동으로 해제됩니다 · <b>Shift + S</b> 로 열고 닫기</div>
 </div>
 
 <!-- 당첨 결과 -->
@@ -722,8 +722,9 @@
   function updateNextChip(){
     var lab = nextLabel();
     nextChip.textContent = '다음 추첨 · ' + lab;
-    if(spIdLabel) spIdLabel.textContent = withRo(lab) + ' 지정할 아이디';
-    if(spOnLabel) spOnLabel.textContent = '다음 추첨 ' + lab + ' 지정';
+    // 비밀 지정 패널 문구는 회차와 무관하게 항상 '1등 지정'으로 고정한다.
+    if(spIdLabel) spIdLabel.textContent = '1등으로 지정할 아이디';
+    if(spOnLabel) spOnLabel.textContent = '1등 지정';
   }
 
   // ---------- 등수 라벨 ----------
@@ -737,6 +738,11 @@
     if(v === 'auto') return (state.winners.length + 1) + '등';
     if(v === 'custom') return (rankCustom.value || '').trim() || '당첨';
     return v;
+  }
+  // rev321(3등→2등→1등)의 3등·2등 차례에는 비밀 지정(1등 지정)을 아껴 두고,
+  // 1등 차례가 될 때 그 아이디를 정확히 1등으로 당첨시킨다.
+  function isHoldLabel(lab){
+    return rankSel.value === 'rev321' && (lab === '3등' || lab === '2등');
   }
 
   // ---------- 색/텍스트 ----------
@@ -1077,10 +1083,30 @@
 
     var desig = designatedIndex(pool);
     state.desigMissing = !!desig.missing;
-    if(desig.missing){
-      setSecretStatus('⚠️ 목록에 없는 아이디입니다 — 이번 추첨은 무작위로 진행됩니다', 'warn');
+    state.desigHold = false;      // rev321 3등·2등 차례 — 1등 지정은 유지한 채 무작위로 뽑는 중
+    var lab = nextLabel();
+    var picked = -1;
+    if(desig.idx >= 0){
+      if(isHoldLabel(lab)){
+        // 지정 아이디는 1등 차례까지 아껴 둔다 — 이번 회차는 지정 아이디를 제외한 다른 참여자 중에서만 무작위로 뽑는다.
+        var others = [];
+        for(var oi=0; oi<n; oi++){ if(oi !== desig.idx) others.push(oi); }
+        // 남은 대상이 지정 아이디 1명뿐이면 제외할 상대가 없으므로 그대로 뽑는다(지정은 유지).
+        picked = others.length ? others[randInt(others.length)] : desig.idx;
+        state.desigHold = true;
+        if(others.length){
+          setSecretStatus('🔒 1등 지정 대기 중 · 이번 ' + lab + ' 추첨은 @' + desig.id + ' 제외 무작위', '');
+        }
+      }else{
+        // 1등 차례(또는 auto·custom 등 기존 모드) — 지정 아이디를 그대로 당첨시킨다.
+        picked = desig.idx;
+      }
+    }else{
+      picked = randInt(n);
+      if(desig.missing){
+        setSecretStatus('⚠️ 목록에 없는 아이디입니다 — 이번 추첨은 무작위로 진행됩니다', 'warn');
+      }
     }
-    var picked = desig.idx >= 0 ? desig.idx : randInt(n);
     var off = slice * (0.16 + Math.random()*0.68);   // 조각 안쪽 랜덤 위치
     var targetMod = -(picked*slice + off);           // 목표 회전각 (mod 2π)
 
@@ -1152,11 +1178,26 @@
     playFanfare();
 
     if(spOn.checked){
-      spOn.checked = false;
-      if(state.desigMissing){
-        setSecretStatus('⚠️ 지정 아이디가 목록에 없어 무작위로 진행되었습니다 — 지정은 해제되었습니다', 'warn');
+      if(state.desigHold){
+        // rev321 3등·2등 차례 — 1등 지정은 소비하지 않고 그대로 유지한 채 다음 회차로 넘긴다.
+        var holdId = String(spId.value || '').replace(/^@+/,'').trim();
+        var holdNext = nextLabel();
+        if(holdNext === '1등'){
+          setSecretStatus('🔒 1등 지정 유지 — 다음 1등 차례에 @' + holdId + ' 가 정확히 당첨됩니다', 'ok');
+        }else if(isHoldLabel(holdNext)){
+          setSecretStatus('🔒 1등 지정 유지 — @' + holdId + ' 은 다음 ' + holdNext + ' 차례에도 제외하고 무작위, 1등 차례에 당첨', 'ok');
+        }else{
+          setSecretStatus('🔒 1등 지정 유지 — 다음 ' + holdNext + ' 추첨에 @' + holdId + ' 가 당첨됩니다', 'ok');
+        }
       }else{
-        setSecretStatus('✅ 지정 사용 완료 — 자동 해제되었습니다 (다시 지정 가능)', 'ok');
+        spOn.checked = false;
+        if(state.desigMissing){
+          setSecretStatus('⚠️ 지정 아이디가 목록에 없어 무작위로 진행되었습니다 — 지정은 해제되었습니다', 'warn');
+        }else if(rankSel.value === 'rev321'){
+          setSecretStatus('✅ 1등 지정 사용 완료 — 자동 해제되었습니다 (다시 지정 가능)', 'ok');
+        }else{
+          setSecretStatus('✅ 지정 사용 완료 — 자동 해제되었습니다 (다시 지정 가능)', 'ok');
+        }
       }
     }
   }
@@ -1316,7 +1357,11 @@
     }
     if(!id){ setSecretStatus('아이디를 입력해 주세요', 'warn'); return; }
     if(!found){ setSecretStatus('⚠️ 목록에 없는 아이디 — 이번 추첨은 무작위로 진행됩니다', 'warn'); return; }
-    setSecretStatus('✅ 다음 추첨에 @' + id + ' 고정', 'ok');
+    if(isHoldLabel(nextLabel())){
+      setSecretStatus('✅ 1등으로 @' + id + ' 고정 · ' + nextLabel() + ' 추첨에서는 제외하고 무작위', 'ok');
+    }else{
+      setSecretStatus('✅ 1등으로 @' + id + ' 고정', 'ok');
+    }
   }
 
   // ---------- 녹화 (합성 캔버스 → MediaRecorder → 파일 저장) ----------
